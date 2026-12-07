@@ -3,7 +3,9 @@
 ##### Esse foi o projeto que eu fiz para a minha Feira de Ciências do 8º ano.
 
 Ao informar a cidade desejada, o site irá mostrar informações climáticas diversas, como: 
+
 Clima;
+
 Temperatura em graus Celcius;
 
 Umidade;
