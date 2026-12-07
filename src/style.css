@@ -1,0 +1,17 @@
+.font-color-black {
+    color: #000 !important;
+}
+
+.font-color-white {
+    color: white !important; 
+}
+
+.border-right {
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+}
+
+.border-none {
+    border: none;
+}

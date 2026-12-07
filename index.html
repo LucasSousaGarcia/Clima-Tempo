@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Clima Tempo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+  <link rel="stylesheet" href="icofont/icofont.min.css">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+
+<body>
+  <header>
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand fs-3" href="#"><i class="icofont-full-sunny"></i> Clima Tempo</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+          aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <ul class="navbar-nav me-auto mb-2 mb-md-0">
+          </ul>
+          <form class="d-flex" role="search">
+            <input id="iptSearch" class="form-control me-2" type="search" placeholder="Informe a cidade" aria-label="Search">
+            <button id="btnSearch" class="btn btn-outline-success" type="button">Pesquisar</button>
+          </form>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container p-4">
+    <div class="p-5">
+      <div class="card text-bg-dark mb-4">
+        <img id="imgSky" src="" class="card-img" height="200px">
+        <div class="card-img-overlay">
+          <h4 class="card-title cardText"><span id="spanCity"></span>, <span id="spanContry"></span> até <span
+              id="spanData"></span></h4>
+          <div class="row">
+            <div class="col-md-6">
+              <h2 class="card-title cardText"><span id="spanTempNow"></span></h2>
+              <h2 class="card-title cardText"><span id="spanWeather"></span></h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body pb-1">
+          <h4 class="card-title">O clima de hoje é:</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item fs-4"><span id="feelsLike" class="h2"></span> Sensação térmica</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item text-center"><i class="icofont-sun-rise icofont-4x"></i> <span
+                    id="spanSunRise" class="h2"></span> <i class="icofont-sun-set icofont-4x"></i> <span id="spanSunSet"
+                    class="h2"></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item fs-5"><i class="icofont-thermometer icofont-2x"></i> Max. / Min. <span
+                    id="spanTemp" class="float-end"></span></li>
+                <li class="list-group-item fs-5"><i class="icofont-water-drop icofont-2x"></i> Umidade <span
+                    id="spanHumidity" class="float-end"></span></li>
+                <li class="list-group-item fs-5"><i class="icofont-collapse icofont-2x"></i> Pressão <span
+                    id="spanPressure" class="float-end"></span></li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item fs-5"><i class="icofont-wind icofont-2x"></i> Vento <span id="spanWind"
+                    class="float-end"></span></li>
+                <li class="list-group-item fs-5"><i class="icofont-eye-alt icofont-2x"></i> Visibilidade <span
+                    id="spanVisibility" class="float-end"></span></li>
+                <li class="list-group-item fs-5"><i class="icofont-cloudapp icofont-2x"></i> Nebulosidade <span
+                    id="spanCloudiness" class="float-end"></span></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-body pb-1">
+          <h4 class="card-title">Previsão diária:</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col">
+              <ul class="list-group text-center" style="border-right: 1px solid black; border-radius:0">
+                <li id="forecastDt1" class="list-group-item h4 border-none"></li>
+                <li id="forecastTemp1" class="list-group-item h3 border-none"></li>
+                <li id="forecastFeelsLike1" class="list-group-item border-none fs-5"></li>
+                <li class="list-group-item border-none"><img id="forecastIcon1" src="" alt=""></li>
+                <li id="forecastHt1" class="list-group-item border-none fs-5"><i class="icofont-water-drop"></i></li>
+              </ul>
+            </div>
+            <div class="col">
+              <ul class="list-group text-center" style="border-right: 1px solid black; border-radius:0">
+                <li id="forecastDt2" class="list-group-item h4 border-none"></li>
+                <li id="forecastTemp2" class="list-group-item h3 border-none"></li>
+                <li id="forecastFeelsLike2" class="list-group-item border-none fs-5"></li>
+                <li class="list-group-item border-none"><img id="forecastIcon2" src="" alt=""></li>
+                <li id="forecastHt2" class="list-group-item border-none fs-5"></li>
+              </ul>
+            </div>
+            <div class="col">
+              <ul class="list-group text-center" style="border-right: 1px solid black; border-radius:0">
+                <li id="forecastDt3" class="list-group-item h4 border-none"></li>
+                <li id="forecastTemp3" class="list-group-item h3 border-none"></li>
+                <li id="forecastFeelsLike3" class="list-group-item border-none fs-5"></li>
+                <li class="list-group-item border-none"><img id="forecastIcon3" src="" alt=""></li>
+                <li id="forecastHt3" class="list-group-item border-none fs-5"><i class="icofont-water-drop"></i></li>
+              </ul>
+            </div>
+            <div class="col">
+              <ul class="list-group text-center" style="border-right: 1px solid black; border-radius:0">
+                <li id="forecastDt4" class="list-group-item h4 border-none"></li>
+                <li id="forecastTemp4" class="list-group-item h3 border-none"></li>
+                <li id="forecastFeelsLike4" class="list-group-item border-none fs-5"></li>
+                <li class="list-group-item border-none"><img id="forecastIcon4" src="" alt=""></li>
+                <li id="forecastHt4" class="list-group-item border-none fs-5"><i class="icofont-water-drop"></i></li>
+              </ul>
+            </div>
+            <div class="col">
+              <ul class="list-group text-center">
+                <li id="forecastDt5" class="list-group-item h4 border-none"></li>
+                <li id="forecastTemp5" class="list-group-item h3 border-none"></li>
+                <li id="forecastFeelsLike5" class="list-group-item border-none fs-5"></li>
+                <li class="list-group-item border-none"><img id="forecastIcon5" src="" alt=""></li>
+                <li id="forecastHt5" class="list-group-item border-none fs-5"><i class="icofont-water-drop"></i></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-body pb-1">
+          <h4 class="card-title">Qualidade do ar hoje:</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-8" style="border-right: 1px solid black; border-radius:0">
+              <h4 id="airPollution"></h4>
+              <p><span class="h4">Mensagem de saúde para grupos de risco:</span> <br><span id="mensageAtRisk"
+                  class="fs-5"></span></p>
+              <p><span class="h4">Mensagem de saúde para a polpulação geral:</span> <br><span
+                  id="mensageGeneralPopulation" class="fs-5"></span></p>
+            </div>
+            <div class="col-md-4">
+              <h4>Poluente principal:</h4>
+              <span id="mainPollutant" class="fs-5"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card  mt-4">
+        <div class="card-body">
+          <h4 class="card-title">Todos os poluentes:</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 fs-5">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item"><b>Ozônio</b><br><span id="concertationO3"></span><br><span id="o3"></span>
+                  μg/m3</li>
+                <li class="list-group-item"><b>Dioxido de nitrogênio</b><br><span id="concertationNo2"></span><br><span
+                    id="no2"></span> μg/m3</li>
+                <li class="list-group-item"><b>Dioxido de enxofre</b><br><span id="concertationSo2"></span><br><span
+                    id="so2"></span> μg/m3</li>
+              </ul>
+            </div>
+            <div class="col-md-6 fs-5">
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item"><b>Partículas inferiores a 2,5 microns</b><br><span
+                    id="concertationpm25"></span><br><span id="pm25"></span> μg/m3</li>
+                <li class="list-group-item"><b>Partículas inferiores a 10 microns</b><br><span
+                    id="concertationPm10"></span><br><span id="pm10"></span> μg/m3</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3"
+      crossorigin="anonymous"></script>
+    <script src="src/moment.js"></script>
+    <script src="src/config.js"></script>
+    <script src="src/app.js"></script>
+
+</html>
